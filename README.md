@@ -26,7 +26,7 @@ Read that table from the bottom. **Matrix factorisation ranks worse than a rando
 shuffle.** That is not a bug in the implementation — it is what happens when you
 train a model to predict ratings and then use it to order things.
 
-- **32 tests**, Python 3.10–3.12, no runtime dependencies
+- **32 tests**, Python 3.11–3.14, no runtime dependencies
 - 17,228 interactions, 500 users, 300 items, generated from a fixed seed
 
 ## Quick start
