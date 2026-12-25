@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-scene="recs" data-fx-compact="" data-look="nunito" data-hero="band" data-card="raised" data-motif="dots" data-backdrop="none" data-world="organic">
+<html lang="en" data-scene="recs" data-fx-compact="" data-look="nunito" data-hero="right" data-card="raised" data-motif="dots" data-backdrop="none" data-world="organic" data-live>
 <head>
   <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>recs — Interactive Recommender Engine Demo</title>
-  <meta name="description" content="Item-item collaborative filtering, matrix factorisation and BPR on an embedded rating matrix — see top-N recommendations and why rating prediction does not rank.">
+  <title>Recommender Engine: what 500 people watched, and what you should</title>
+  <meta name="description" content="Rate a few films and get ten more, with the reason for each. Then check five recommenders against what 500 people really watched next, and catch the shortcuts that make them look better than they are.">
   <meta name="theme-color" content="#af4ea8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#150c14" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>★</text></svg>">
@@ -317,26 +317,26 @@
 
 <!-- fx:v2 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Fira+Code:wght@400;600&display=swap" id="fx-fonts">
-<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css"><link rel="stylesheet" href="fx-live.css">
 <style>:root { --fx-2: #06b6d4; --fx-3: #f59e0b; }</style>
 <!-- /fx:v2 -->
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Umer Hashmi · projects">
-<meta property="og:title" content="recs — Interactive Recommender Engine Demo">
-<meta property="og:description" content="Item-item collaborative filtering, matrix factorisation and BPR on an embedded rating matrix — see top-N recommendations and why rating prediction does not rank.">
+<meta property="og:title" content="Recommender Engine: what 500 people watched, and what you should">
+<meta property="og:description" content="Rate a few films and get ten more, with the reason for each. Then check five recommenders against what 500 people really watched next, and catch the shortcuts that make them look better than they are.">
 <meta property="og:url" content="https://umer-78.github.io/recommender-engine/">
 <meta property="og:image" content="https://umer-78.github.io/recommender-engine/og.jpg">
-<meta property="og:image:alt" content="recs — Interactive Recommender Engine Demo: the live demo">
+<meta property="og:image:alt" content="Recommender Engine: what 500 people watched, and what you should">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /og -->
 <style id="fx-look">:root[data-look] { --font: 'Nunito', system-ui, -apple-system, "Segoe UI", sans-serif; --fx-display: 'Nunito', system-ui, sans-serif; --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fx-display-weight: 900; --fx-tracking: -0.025em; --fx-title-case: none; --fx-radius: 18px; --fx-hero-radius: 28px; --fx-control-radius: 999px; --accent: #af4ea8; --accent-hover: #9c3b95; --accent-soft: #feebfb; --accent-glow: rgb(175 78 168 / 0.16); --on-accent: #ffffff; --fx-2: #918a18; --fx-3: #0ba8f7; --bg: #fef7fd; --bg-elevated: #fffcff; --surface: #fffdff; --surface-2: #f9f0f8; --surface-3: #f2e7f0; --border: #e5dae4; --border-strong: #ccc0ca; --line: #e5dae4; }
 @media (prefers-color-scheme: dark) { :root[data-look]:not([data-theme="light"]) { --accent: #da7bd1; --accent-hover: #e993e0; --accent-soft: rgb(218 123 209 / 0.14); --accent-glow: rgb(218 123 209 / 0.2); --on-accent: #190d18; --fx-2: #beb63b; --fx-3: #79c7fd; --bg: #150c14; --bg-elevated: #1c121b; --surface: #20151f; --surface-2: #281d27; --surface-3: #322731; --border: #362d35; --border-strong: #493f47; --line: #362d35; } }
 :root[data-look][data-theme="dark"] { --accent: #da7bd1; --accent-hover: #e993e0; --accent-soft: rgb(218 123 209 / 0.14); --accent-glow: rgb(218 123 209 / 0.2); --on-accent: #190d18; --fx-2: #beb63b; --fx-3: #79c7fd; --bg: #150c14; --bg-elevated: #1c121b; --surface: #20151f; --surface-2: #281d27; --surface-3: #322731; --border: #362d35; --border-strong: #493f47; --line: #362d35; }</style>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js" data-fx>
-<link rel="modulepreload" href="fx3d.js" data-fx>
+<link rel="modulepreload" href="vendor/motion.js">
 <link rel="canonical" href="https://umer-78.github.io/recommender-engine/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "recs — Interactive Recommender Engine Demo", "url": "https://umer-78.github.io/recommender-engine/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Item-item collaborative filtering, matrix factorisation and BPR on an embedded rating matrix — see top-N recommendations and why rating prediction does not rank.", "image": "https://umer-78.github.io/recommender-engine/og.jpg", "sameAs": "https://github.com/umer-78/recommender-engine"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Recommender Engine: what 500 people watched, and what you should", "url": "https://umer-78.github.io/recommender-engine/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Rate a few films and get ten more, with the reason for each. Then check five recommenders against what 500 people really watched next, and catch the shortcuts that make them look better than they are.", "image": "https://umer-78.github.io/recommender-engine/og.jpg", "sameAs": "https://github.com/umer-78/recommender-engine"}</script>
+<link rel="stylesheet" href="viz.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -349,637 +349,87 @@
     <a class="site-crumb" href="https://umer-78.github.io/">← All projects</a>
     <header class="top">
       <span class="fx-eyebrow">Machine learning &amp; AI · Python</span>
-      <div class="brand">
-        <div class="icon">★</div>
-        <div>
-          <h1>recs</h1>
-          <p class="sub">Item-item CF, matrix factorisation and BPR on a small embedded catalogue — top-N pages with scores, and the finding that rating prediction does not rank.</p>
-        </div>
-      </div>
+      <div class="brand"><div>
+          <h1>Tell it three films you like</h1>
+          <p class="sub lede">It has never seen a genre, a plot or a cast. It only knows what 500 people watched. That turns out to be enough to find your next ten, and to check whether it guessed right for everyone else.</p>
+      </div></div>
       <div class="actions">
-        <a class="btn" href="https://github.com/umer-78/recommender-engine">GitHub</a>
+        <a class="btn primary" href="#you">Rate some films</a>
+        <a class="btn" href="https://github.com/umer-78/recommender-engine">See the code</a>
       </div>
-      <div class="fx-tags"><div><span>python</span><span>recommender-system</span><span>collaborative-filtering</span><span>bpr</span><span>ranking</span></div></div>
+      <div class="fx-live">
+        <div class="fx-live-stats"><div><b id="hPass">0</b><span>times through the log</span></div><div><b id="hSame">…</b><span>of a film’s neighbours share its genre</span></div><div><b id="hHit">…</b><span>of people get a hit in ten</span></div></div>
+        <div class="fx-live-acts" id="hActs"></div>
+        <p class="fx-live-note" id="hNote">Each dot is a film. Two sit close when the same people watched both. The colours are for you: the model was never told a genre.</p>
+      </div>
     </header>
 
-    <section class="card" aria-labelledby="rec-h">
-      <h2 id="rec-h"><span class="section-num">01</span> Recommend for a user</h2>
-      <p class="muted" style="margin-top:0">20 users × 25 popular titles sampled from the package's 17k interactions. Seen items are excluded from every page — the best predictor of what someone watched is what someone watched.</p>
-      <div class="row" style="margin-bottom:12px">
-        <div>
-          <label for="user">User</label>
-          <select id="user"></select>
+    <section class="card" id="you" aria-labelledby="you-h" data-fx-noreset>
+      <h2 id="you-h">What should you watch?</h2>
+      <p class="lead">Give a few films some stars. You join the 500 as one more person, every model learns again with you in it, and your ten change.</p>
+      <div class="sofa">
+        <div class="rate">
+          <h3>Rate these</h3>
+          <div class="finder"><label class="vh" for="find">Find a film by name</label><input id="find" type="search" placeholder="Find a film" autocomplete="off"><div class="seg" id="kinds" role="group" aria-label="Genre"></div></div>
+          <ul class="wall" id="wall"></ul>
+          <button type="button" id="more">Show me others</button>
         </div>
-        <div>
-          <label for="model">Model</label>
-          <select id="model">
-            <option value="item-knn" selected>item-knn</option>
-            <option value="bpr">bpr</option>
-            <option value="mf">matrix factorisation</option>
-            <option value="popularity">popularity</option>
-            <option value="random">random</option>
-          </select>
+        <div class="ten">
+          <h3 id="tenTitle">Your ten</h3>
+          <div class="seg" id="by" role="group" aria-label="Chosen by"></div>
+          <p class="fine" id="byNote"></p>
+          <div id="mine" class="mine"></div>
+          <ol class="list" id="list"></ol>
         </div>
-        <div>
-          <label for="k">Top-K <span class="mono" id="kVal">10</span></label>
-          <input id="k" type="range" min="3" max="15" step="1" value="10">
-        </div>
-        <button class="primary" id="runBtn">Recommend</button>
-      </div>
-      <div class="grid2">
-        <div>
-          <h2 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">History (seen)</h2>
-          <ul class="list" id="historyList"></ul>
-        </div>
-        <div>
-          <h2 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">Recommendations <span class="pill" id="modelPill">item-knn</span></h2>
-          <ul class="list" id="recList"></ul>
-        </div>
-      </div>
-      <div class="stats" id="stats"></div>
-      <div class="note" id="explainNote"></div>
-    </section>
-
-    <section class="card" aria-labelledby="mat-h">
-      <h2 id="mat-h"><span class="section-num">02</span> The rating matrix</h2>
-      <p class="muted" style="margin-top:0">Cells are ratings 1–5; blank means unseen. This is a dense sample so the demo runs instantly — the real matrix is 11.5% full across 500 users and 300 items.</p>
-      <div class="table-wrap">
-        <table id="matrixTable">
-          <thead></thead>
-          <tbody></tbody>
-        </table>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="why-h">
-      <h2 id="why-h"><span class="section-num">03</span> Rating prediction is not ranking</h2>
-      <p>On the full dataset, <code class="mono">MatrixFactorization</code> minimises squared error on observed ratings — the classic Netflix-prize objective — and scores well at exactly that. Ranked by its predicted rating it collapses: the highest predictions go to items a handful of generous users rated 5, which almost nobody else wants.</p>
-      <p><code class="mono">BPR</code> is the same architecture with the ratings thrown away. For each thing a user interacted with, sample something they did not, and push the first above the second. Same factors, same regularisation, same data: <strong>NDCG@10 0.0138 → 0.1878</strong>, a factor of thirteen.</p>
-      <p class="muted" style="margin-bottom:0">Also fixed in the package: a temporal split per user (never random), seen items excluded from every page, and coverage reported next to accuracy — popularity reaches 10.7% of the catalogue; BPR reaches 97%.</p>
+    <section class="card" id="next" aria-labelledby="next-h" data-fx-noreset>
+      <h2 id="next-h">Did it guess what they watched next?</h2>
+      <p class="lead">Hide the last three things a person watched. Ask each model for a page. Then look at whether the hidden ones are on it.</p>
+      <div class="drop" id="drop"><div class="seg" id="logs" role="group" aria-label="Log to test on"></div><label class="btn" for="pick">Your own log</label><input id="pick" type="file" accept=".csv,.txt,.tsv,text/csv"><p class="fine" id="logSays"></p></div>
+      <p class="problem" id="problem" role="alert" hidden></p>
+      <div class="person"><div class="field"><label for="who">Person <output id="whoV"></output></label><input id="who" type="range" min="0" max="499" value="0"></div><button type="button" id="other">Someone else</button><div class="field"><label for="size"><span id="sizeL">Films on a page</span> <output id="sizeV"></output></label><input id="size" type="range" min="1" max="20" value="10"></div></div>
+      <div class="hidden3" id="hidden3"></div>
+      <div class="pages" id="pages"></div>
+      <h3 id="allTitle">Everyone at once</h3>
+      <div class="seg" id="metric" role="group" aria-label="Score to compare"></div>
+      <div class="league" id="league"></div>
+      <p class="big-line" id="leagueSays" aria-live="polite"></p>
     </section>
 
-    <footer>32 tests · Python 3.10–3.12 · no runtime dependencies · Built by <a href="https://github.com/umer-78">Umer Hashmi</a></footer>
+    <section class="card" id="shelf" aria-labelledby="shelf-h" data-fx-noreset>
+      <h2 id="shelf-h">Who gets a place on the shelf?</h2>
+      <p class="lead">Every square is a film, bestsellers first. It fills in when the model shows it to at least one person, and gets darker the more people see it.</p>
+      <div class="shelves" id="shelves"></div>
+      <p class="big-line" id="shelfSays" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="peek" aria-labelledby="peek-h" data-fx-noreset>
+      <h2 id="peek-h">The test that lets it peek</h2>
+      <p class="lead">Hiding the last films is a fair test. Hiding random ones is a popular mistake: the model gets to learn from what someone watched in December, then “predict” what they saw in March.</p>
+      <div class="legend"><span><i style="--c:var(--c1)"></i>Last films hidden</span><span><i style="--c:var(--c2)"></i>Random films hidden</span></div>
+      <div class="pairs" id="pairs"></div>
+      <p class="big-line" id="peekSays" aria-live="polite"></p>
+      <button type="button" id="again">Hide different random films</button>
+    </section>
+
+    <section class="card" id="crowd" aria-labelledby="crowd-h" data-fx-noreset>
+      <h2 id="crowd-h">Three people isn’t a crowd</h2>
+      <p class="lead">“People who watched this also watched that” is easy to say when three people watched both. The caution setting marks down any likeness that rests on a small crowd.</p>
+      <div class="crowd">
+        <div class="settings"><div class="field"><label for="film" id="filmL">Film</label><select id="film"></select></div><div class="field"><label for="shrink">Caution <output id="shrinkV"></output></label><input id="shrink" type="range" min="0" max="60" step="5" value="0"></div><p class="big-line small" id="crowdSays" aria-live="polite"></p></div>
+        <div><h3 id="nearTitle">Closest films</h3><div class="near" id="near"></div></div>
+      </div>
+      <h3>What caution does for all 500</h3>
+      <div id="shrinkChart"></div>
+      <p class="fine" id="shrinkNote"></p>
+    </section>
+
+    <footer>The five recommenders and their scores match <a href="https://github.com/umer-78/recommender-engine">the Python package</a>, page for page. The films and the people are generated, so none of them exist. Built by <a href="https://github.com/umer-78">Umer Hashmi</a>.</footer>
   </div>
-
-  <script>
-    // === Embedded sample from data/ ===
-    const ITEMS = {
-      "122": { t: "Spare Chat", g: "comedy" }, "74": { t: "Broken Witness", g: "thriller" },
-      "209": { t: "Whole Harvest", g: "documentary" }, "42": { t: "Second State", g: "sci-fi" },
-      "164": { t: "Salt Term", g: "drama" }, "266": { t: "Bell Garden", g: "animation" },
-      "29": { t: "Orbital Harvest", g: "sci-fi" }, "89": { t: "Blind Audit", g: "thriller" },
-      "45": { t: "Orbital Horizon", g: "sci-fi" }, "17": { t: "Kepler Field", g: "sci-fi" },
-      "216": { t: "Raw Commute", g: "documentary" }, "189": { t: "Long Ground", g: "drama" },
-      "178": { t: "Near Country", g: "drama" }, "249": { t: "Hard Harvest", g: "documentary" },
-      "161": { t: "Salt Light", g: "drama" }, "267": { t: "Honey Kite", g: "animation" },
-      "55": { t: "Safe Courier", g: "thriller" }, "165": { t: "Long Field", g: "drama" },
-      "87": { t: "Dead Ledger", g: "thriller" }, "48": { t: "Deep Freight", g: "sci-fi" },
-      "277": { t: "Honey Lantern", g: "animation" }, "5": { t: "Second Freight", g: "sci-fi" },
-      "162": { t: "Still Tide", g: "drama" }, "176": { t: "Still Ground", g: "drama" },
-      "280": { t: "Cloud Line", g: "animation" },
-    };
-    const RATINGS = {
-      "10": {"42":3.4,"74":2.1,"17":4.7,"5":4.4,"45":3.8,"29":3.5,"122":2.9,"48":3.1,"266":2.9,"280":3.2,"161":2.6,"164":2.0,"209":3.2,"249":1.9},
-      "100": {"267":3.8,"277":3.7,"266":3.2,"74":2.3,"42":3.1,"280":4.4,"122":2.1},
-      "101": {"209":3.9,"164":2.5,"87":2.5,"216":2.8,"249":3.1,"48":2.1,"29":2.8,"122":2.9},
-      "104": {"122":5.0,"74":4.2,"42":5.0,"89":5.0,"55":5.0,"45":4.8,"280":4.0,"87":4.6,"29":4.6},
-      "105": {"45":5.0,"5":5.0,"17":5.0,"48":5.0,"42":5.0,"29":4.3,"74":3.1,"122":4.4,"164":3.8,"209":5.0,"178":4.3,"89":4.5},
-      "106": {"162":3.4,"29":5.0,"42":5.0,"17":5.0,"89":4.2,"45":5.0,"176":3.2,"164":4.4,"178":3.4,"48":4.9,"209":4.2,"5":5.0,"74":4.1,"122":5.0},
-      "107": {"178":5.0,"74":5.0,"164":4.9,"161":4.9,"122":3.5,"267":4.1,"42":3.6,"89":5.0,"189":4.3,"209":3.4,"55":5.0,"266":3.9,"87":4.9},
-      "109": {"122":2.2,"17":2.9,"5":3.7,"74":2.4,"42":2.8,"29":3.1,"164":2.4,"162":2.4,"45":3.5,"48":2.8},
-      "110": {"209":4.5,"176":5.0,"42":3.7,"249":4.9,"122":2.1,"216":3.8,"55":3.9,"29":3.7,"5":3.0,"164":3.9,"74":3.4},
-      "111": {"89":5.0,"42":4.2,"74":5.0,"45":5.0,"5":5.0,"48":5.0,"122":3.4,"29":4.4,"87":4.0,"55":4.0,"209":4.7,"189":3.8},
-      "112": {"45":3.8,"17":3.6,"42":4.0,"74":2.8,"189":2.5,"29":5.0,"266":2.6,"48":3.8,"161":2.5,"5":3.9},
-      "113": {"122":3.9,"74":5.0,"89":3.8,"55":3.5,"87":3.7,"17":2.1,"266":3.1,"209":3.5,"48":3.7,"280":3.3,"29":3.3,"164":2.6},
-      "114": {"74":4.1,"87":4.2,"122":3.6,"89":4.9,"55":5.0,"29":3.2,"280":4.6,"249":4.1,"267":3.0,"266":3.3},
-      "115": {"165":3.8,"42":3.2,"189":3.4,"29":4.4,"176":4.3,"89":3.3,"74":4.0,"249":3.9,"5":4.0},
-      "118": {"122":3.1,"161":3.4,"216":5.0,"45":4.1,"42":3.7,"74":4.0,"209":4.8,"249":3.5,"29":3.8,"164":4.1,"89":2.5,"17":4.0},
-      "12": {"17":3.8,"42":2.8,"48":2.7,"122":2.0,"209":2.9,"45":1.5,"29":3.5,"74":2.5,"5":4.1,"178":2.3,"176":1.3},
-      "120": {"267":5.0,"74":4.9,"277":4.3,"216":3.4,"266":4.7,"55":4.5,"189":3.0,"89":4.1,"249":4.3,"209":2.9},
-      "122": {"249":4.0,"209":3.5,"74":4.0,"48":3.0,"189":3.7,"165":4.1,"216":4.5,"277":3.3,"266":2.3,"87":3.3},
-      "123": {"209":3.0,"216":3.9,"249":3.2,"87":3.0,"55":2.0,"122":3.1,"17":2.4,"165":3.1},
-      "124": {"277":4.5,"122":3.5,"165":2.5,"266":4.6,"29":3.4,"209":3.5,"267":3.9,"216":3.4},
-    };
-    const ITEM_IDS = Object.keys(ITEMS);
-    const USER_IDS = Object.keys(RATINGS);
-
-    // === Models (ports src/recs/models.py) ===
-    function mulberry32(a) {
-      return function () {
-        let t = (a += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-    function gauss(rng) {
-      let u = 0, v = 0;
-      while (u === 0) u = rng();
-      while (v === 0) v = rng();
-      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-    }
-
-    function unseen(user, ranked, k) {
-      const seen = new Set(Object.keys(RATINGS[user] || {}));
-      const out = [];
-      for (const [item, score] of ranked) {
-        if (seen.has(item)) continue;
-        out.push([item, score]);
-        if (out.length === k) break;
-      }
-      return out;
-    }
-
-    // by_item / by_user
-    const byItem = {}, byUser = {};
-    for (const u of USER_IDS) {
-      byUser[u] = RATINGS[u];
-      for (const [i, r] of Object.entries(RATINGS[u])) {
-        (byItem[i] = byItem[i] || {})[u] = r;
-      }
-    }
-
-    const popularity = Object.entries(byItem)
-      .map(([id, users]) => [id, Object.keys(users).length])
-      .sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]));
-
-    // Item-KNN
-    const itemKNN = (() => {
-      const norms = {};
-      for (const [item, users] of Object.entries(byItem)) {
-        norms[item] = Math.sqrt(Object.values(users).reduce((s, v) => s + v * v, 0));
-      }
-      const dot = {}, shared = {};
-      for (const items of Object.values(byUser)) {
-        const entries = Object.entries(items).sort((a, b) => Number(a[0]) - Number(b[0]));
-        for (let i = 0; i < entries.length; i++) {
-          for (let j = i + 1; j < entries.length; j++) {
-            const a = entries[i][0], b = entries[j][0];
-            const key = a < b ? a + "|" + b : b + "|" + a;
-            dot[key] = (dot[key] || 0) + entries[i][1] * entries[j][1];
-            shared[key] = (shared[key] || 0) + 1;
-          }
-        }
-      }
-      const sim = {};
-      for (const [key, product] of Object.entries(dot)) {
-        const [a, b] = key.split("|");
-        const denom = norms[a] * norms[b];
-        if (!denom) continue;
-        const count = shared[key];
-        const s = (product / denom) * (count / (count + 20));
-        (sim[a] = sim[a] || []).push([b, s]);
-        (sim[b] = sim[b] || []).push([a, s]);
-      }
-      for (const k of Object.keys(sim)) sim[k].sort((x, y) => y[1] - x[1]);
-      return sim;
-    })();
-
-    function itemKnnRecommend(user, k) {
-      const history = byUser[user];
-      if (!history) return [];
-      const scores = {};
-      for (const [item, rating] of Object.entries(history)) {
-        for (const [nb, s] of itemKNN[item] || []) {
-          scores[nb] = (scores[nb] || 0) + s * rating;
-        }
-      }
-      const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]));
-      return unseen(user, ranked, k);
-    }
-
-    function popularityRecommend(user, k) {
-      return unseen(user, popularity.map(([id, c]) => [id, c]), k);
-    }
-
-    function randomRecommend(user, k) {
-      const rng = mulberry32(7 + Number(user));
-      const items = [...ITEM_IDS].sort(() => rng() - 0.5);
-      return unseen(user, items.map((id) => [id, 0]), k);
-    }
-
-    // Matrix factorisation (SGD, rating loss)
-    function fitMF(epochs = 30, factors = 8, lr = 0.01, reg = 0.08) {
-      const rng = mulberry32(11);
-      const rows = [];
-      for (const u of USER_IDS) for (const [i, r] of Object.entries(RATINGS[u])) rows.push([u, i, r]);
-      const gmean = rows.reduce((s, r) => s + r[2], 0) / rows.length;
-      const ub = Object.fromEntries(USER_IDS.map((u) => [u, 0]));
-      const ib = Object.fromEntries(ITEM_IDS.map((i) => [i, 0]));
-      const uf = {}, inf = {};
-      for (const u of USER_IDS) uf[u] = Array.from({ length: factors }, () => gauss(rng) * 0.1);
-      for (const i of ITEM_IDS) inf[i] = Array.from({ length: factors }, () => gauss(rng) * 0.1);
-      const losses = [];
-      for (let e = 0; e < epochs; e++) {
-        // shuffle
-        for (let i = rows.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [rows[i], rows[j]] = [rows[j], rows[i]]; }
-        let sq = 0;
-        for (const [u, i, rating] of rows) {
-          const pu = uf[u], qi = inf[i];
-          let pred = gmean + ub[u] + ib[i];
-          for (let f = 0; f < factors; f++) pred += pu[f] * qi[f];
-          const err = rating - pred;
-          sq += err * err;
-          ub[u] += lr * (err - reg * ub[u]);
-          ib[i] += lr * (err - reg * ib[i]);
-          for (let f = 0; f < factors; f++) {
-            const pf = pu[f], qf = qi[f];
-            pu[f] += lr * (err * qf - reg * pf);
-            qi[f] += lr * (err * pf - reg * qf);
-          }
-        }
-        losses.push(Math.sqrt(sq / rows.length));
-      }
-      return { gmean, ub, ib, uf, inf, factors };
-    }
-
-    function mfRecommend(mf, user, k) {
-      if (!mf.uf[user]) return [];
-      const ranked = ITEM_IDS.map((i) => {
-        let s = mf.gmean + mf.uf[user] ? mf.gmean + mf.ub[user] + mf.ib[i] : 0;
-        s = mf.gmean + mf.ub[user] + mf.ib[i];
-        const pu = mf.uf[user], qi = mf.inf[i];
-        for (let f = 0; f < mf.factors; f++) s += pu[f] * qi[f];
-        return [i, s];
-      }).sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]));
-      return unseen(user, ranked, k);
-    }
-
-    // BPR
-    function fitBPR(epochs = 40, factors = 8, lr = 0.05, reg = 0.01) {
-      const rng = mulberry32(13);
-      const positives = {};
-      for (const u of USER_IDS) positives[u] = new Set(Object.keys(RATINGS[u]));
-      const uf = {}, inf = {}, ib = Object.fromEntries(ITEM_IDS.map((i) => [i, 0]));
-      for (const u of USER_IDS) uf[u] = Array.from({ length: factors }, () => gauss(rng) * 0.1);
-      for (const i of ITEM_IDS) inf[i] = Array.from({ length: factors }, () => gauss(rng) * 0.1);
-      const pairs = [];
-      for (const u of USER_IDS) for (const i of Object.keys(RATINGS[u])) pairs.push([u, i]);
-      const losses = [];
-      for (let e = 0; e < epochs; e++) {
-        for (let i = pairs.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [pairs[i], pairs[j]] = [pairs[j], pairs[i]]; }
-        let total = 0;
-        for (const [u, pos] of pairs) {
-          const seen = positives[u];
-          if (seen.size >= ITEM_IDS.length) continue;
-          let neg = ITEM_IDS[Math.floor(rng() * ITEM_IDS.length)];
-          while (seen.has(neg)) neg = ITEM_IDS[Math.floor(rng() * ITEM_IDS.length)];
-          const pu = uf[u], qi = inf[pos], qj = inf[neg];
-          let diff = ib[pos] - ib[neg];
-          for (let f = 0; f < factors; f++) diff += pu[f] * (qi[f] - qj[f]);
-          const weight = diff > -30 ? 1 / (1 + Math.exp(diff)) : 1;
-          total += Math.log1p(Math.exp(-Math.abs(diff))) + Math.max(-diff, 0);
-          ib[pos] += lr * (weight - reg * ib[pos]);
-          ib[neg] += lr * (-weight - reg * ib[neg]);
-          for (let f = 0; f < factors; f++) {
-            const pf = pu[f], qf = qi[f], jf = qj[f];
-            pu[f] += lr * (weight * (qf - jf) - reg * pf);
-            qi[f] += lr * (weight * pf - reg * qf);
-            qj[f] += lr * (-weight * pf - reg * jf);
-          }
-        }
-        losses.push(total / Math.max(pairs.length, 1));
-      }
-      return { uf, inf, ib, factors, losses };
-    }
-
-    function bprRecommend(m, user, k) {
-      if (!m.uf[user]) return [];
-      const ranked = ITEM_IDS.map((i) => {
-        const pu = m.uf[user], qi = m.inf[i];
-        let s = m.ib[i];
-        for (let f = 0; f < m.factors; f++) s += pu[f] * qi[f];
-        return [i, s];
-      }).sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]));
-      return unseen(user, ranked, k);
-    }
-
-    // precompute models
-    let mfModel = null, bprModel = null;
-    function ensureModels() {
-      if (!mfModel) mfModel = fitMF();
-      if (!bprModel) bprModel = fitBPR();
-    }
-
-    // === UI ===
-    const userSel = document.getElementById("user");
-    userSel.innerHTML = USER_IDS.map((u) => `<option value="${u}">user ${u}</option>`).join("");
-    userSel.value = "105";
-
-    function fmtScore(s, model) {
-      if (model === "popularity") return String(s);
-      if (model === "random") return "—";
-      return s.toFixed(3);
-    }
-
-    function render() {
-      ensureModels();
-      const user = userSel.value;
-      const modelKey = document.getElementById("model").value;
-      const k = Number(document.getElementById("k").value);
-      document.getElementById("kVal").textContent = k;
-
-      let recs = [];
-      if (modelKey === "item-knn") recs = itemKnnRecommend(user, k);
-      else if (modelKey === "bpr") recs = bprRecommend(bprModel, user, k);
-      else if (modelKey === "mf") recs = mfRecommend(mfModel, user, k);
-      else if (modelKey === "popularity") recs = popularityRecommend(user, k);
-      else recs = randomRecommend(user, k);
-
-      const names = { "item-knn": "item-knn", bpr: "bpr", mf: "matrix factorisation", popularity: "popularity", random: "random" };
-      document.getElementById("modelPill").textContent = names[modelKey];
-
-      // history
-      const hist = Object.entries(RATINGS[user]).sort((a, b) => b[1] - a[1]);
-      document.getElementById("historyList").innerHTML = hist.map(([id, r]) => `
-        <li class="seen">
-          <span class="rank mono">${r.toFixed(1)}</span>
-          <span class="title"><span class="t">${ITEMS[id].t}</span><span class="g">${ITEMS[id].g}</span></span>
-        </li>`).join("");
-
-      // recs
-      const scores = recs.map((r) => r[1]);
-      const maxS = Math.max(...scores, 1e-9), minS = Math.min(...scores, 0);
-      document.getElementById("recList").innerHTML = recs.length
-        ? recs.map(([id, s], i) => {
-            const pct = maxS === minS ? 70 : 30 + 70 * ((s - minS) / (maxS - minS));
-            return `<li>
-              <span class="rank">${i + 1}</span>
-              <span class="title">
-                <span class="t">${ITEMS[id].t}</span>
-                <span class="g">${ITEMS[id].g} · ${s === 0 && modelKey === "random" ? "shuffled" : fmtScore(s, modelKey)}</span>
-                <span class="bar"><i style="width:${modelKey === "random" ? 0 : pct}%"></i></span>
-              </span>
-              <span class="score">${modelKey === "random" ? "" : fmtScore(s, modelKey)}</span>
-            </li>`;
-          }).join("")
-        : `<li class="muted">No unseen items left for this user.</li>`;
-
-      // stats
-      const genres = recs.map(([id]) => ITEMS[id].g);
-      const uniqueGenres = new Set(genres).size;
-      const seenSet = new Set(Object.keys(RATINGS[user]));
-      const overlap = recs.filter(([id]) => seenSet.has(id)).length;
-      document.getElementById("stats").innerHTML = `
-        <div class="stat"><div class="k">returned</div><div class="v">${recs.length}</div></div>
-        <div class="stat"><div class="k">seen overlap</div><div class="v">${overlap}</div></div>
-        <div class="stat"><div class="k">genre variety</div><div class="v">${uniqueGenres}</div></div>
-        <div class="stat"><div class="k">catalogue</div><div class="v">${ITEM_IDS.length}</div></div>
-      `;
-
-      // explain note
-      const note = document.getElementById("explainNote");
-      if (modelKey === "item-knn") {
-        const topHist = hist.slice(0, 3).map(([id]) => ITEMS[id].t).join(", ");
-        note.innerHTML = `<strong>item-knn</strong> scores each unseen item as Σ similarity(item, seen) × rating, with cosine similarity shrunk by <code class="mono">count/(count+20)</code>. Strongest anchors in this history: ${topHist}.`;
-      } else if (modelKey === "bpr") {
-        note.innerHTML = `<strong>BPR</strong> threw the ratings away and optimised pairwise order only — for each seen item, push it above a sampled unseen one. That is why it ranks well while MF (rating MSE) often does not.`;
-      } else if (modelKey === "mf") {
-        note.innerHTML = `<strong>Matrix factorisation</strong> predicts ratings with biases + latent factors (train RMSE falls over epochs). Good at rating prediction; ranked by predicted score it tends to surface items a few generous users rated 5 — which is the package's pinned finding.`;
-      } else if (modelKey === "popularity") {
-        note.innerHTML = `<strong>Popularity</strong> is the same list for everybody (minus what you have already seen). It is a genuinely strong baseline — most published comparisons quietly omit it.`;
-      } else {
-        note.innerHTML = `<strong>Random</strong> is a shuffled catalogue — the floor. Anything at or below this is noise.`;
-      }
-    }
-
-    // matrix table
-    (function buildMatrix() {
-      const thead = document.querySelector("#matrixTable thead");
-      const tbody = document.querySelector("#matrixTable tbody");
-      thead.innerHTML = `<tr><th>user</th>${ITEM_IDS.map((i) => `<th class="num" title="${ITEMS[i].t}">${i}</th>`).join("")}</tr>`;
-      tbody.innerHTML = USER_IDS.map((u) => {
-        const cells = ITEM_IDS.map((i) => {
-          const r = RATINGS[u][i];
-          return `<td class="num">${r !== undefined ? r.toFixed(1) : ""}</td>`;
-        }).join("");
-        return `<tr><td class="mono">${u}</td>${cells}</tr>`;
-      }).join("");
-    })();
-
-    userSel.addEventListener("change", render);
-    document.getElementById("model").addEventListener("change", render);
-    document.getElementById("k").addEventListener("input", render);
-    document.getElementById("runBtn").addEventListener("click", render);
-    render();
-  </script>
-
   </main>
-  <!-- share-link: "Copy link" saves this demo's inputs in the URL (?s=...) so the link reopens with the same result. -->
-  <style>
-    .share-link-row { display: flex; justify-content: flex-end; margin: 10px 0 0; }
-    .share-link-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; max-width: 100%; }
-    .share-link-btn svg { width: 16px; height: 16px; flex: none; }
-    .share-link-out { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 560px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #111827; color: #f9fafb; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 14px; }
-    .share-link-out input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: #1f2937; color: inherit; }
-    .share-link-out button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; cursor: pointer; }
-  </style>
-  <script>
-    (() => {
-      const FIELDS = ["user", "model", "k"];
-      const RUN = null; // a button to press after restoring, for pages that do not recompute on input
-      const $ = (id) => document.getElementById(id);
-      const enc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      const dec = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
-      const value = (f) => (f.type === 'checkbox' ? f.checked : f.value);
-      const DEFAULTS = Object.fromEntries(FIELDS.filter((id) => $(id)).map((id) => [id, value($(id))]));
-      // Only what differs from the page's own starting values goes in the link, so it stays short.
-      const read = () => {
-        const o = {};
-        for (const id of FIELDS) { const f = $(id); if (f && value(f) !== DEFAULTS[id]) o[id] = value(f); }
-        return o;
-      };
-      const apply = (o) => {
-        for (const id of FIELDS) {
-          const f = $(id);
-          if (!f || !(id in o)) continue;
-          if (f.type === 'checkbox') f.checked = !!o[id];
-          else if (f.tagName === 'SELECT' && ![...f.options].some((op) => op.value === String(o[id]))) continue;
-          else f.value = o[id];
-          f.dispatchEvent(new Event('input', { bubbles: true }));
-          f.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        const run = RUN && $(RUN);
-        if (run?.tagName === 'FORM') run.requestSubmit(); else run?.click();
-      };
-      const show = (url) => {
-        document.querySelector('.share-link-out')?.remove();
-        const box = document.createElement('div');
-        box.className = 'share-link-out';
-        box.setAttribute('role', 'status');
-        box.innerHTML = '<span>Link copied</span><input readonly aria-label="Shareable link"><button type="button">Close</button>';
-        box.querySelector('input').value = url;
-        box.querySelector('button').addEventListener('click', () => box.remove());
-        document.body.append(box);
-        return box;
-      };
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn share-link-btn';
-      btn.title = 'Copy a link that reopens this demo with your current inputs';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy link</span>';
-      btn.addEventListener('click', async () => {
-        const url = `${location.origin}${location.pathname}?s=${enc(read())}`;
-        btn.dataset.link = url;
-        const box = show(url);
-        try { await navigator.clipboard.writeText(url); }
-        catch { box.querySelector('span').textContent = 'Copy this link:'; box.querySelector('input').select(); }
-        if (url.length > 8000) box.querySelector('span').textContent = 'Long link (some apps may cut it):';
-      });
-      // In the header's action row when it fits; on its own row under the header when it would push the page sideways.
-      const actions = document.querySelector('header .actions') || document.querySelector('.actions');
-      const row = document.createElement('div');
-      row.className = 'share-link-row';
-      const place = () => {
-        if (!actions) { if (!row.isConnected) { row.append(btn); document.body.prepend(row); } return; }
-        if (btn.parentElement !== actions) actions.append(btn);
-        if (actions.getBoundingClientRect().right > document.documentElement.clientWidth + 1) {
-          row.append(btn);
-          (actions.closest('header') || actions).after(row);
-        } else row.remove();
-      };
-      place();
-      let resizeTimer = 0;
-      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 150); });
-      const s = new URLSearchParams(location.search).get('s');
-      if (s) {
-        let o = null;
-        try { o = dec(s); } catch { /* a damaged link just opens the demo as normal */ }
-        if (o && typeof o === 'object') {
-          const go = () => setTimeout(() => apply(o), 80);
-          if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-        }
-      }
-    })();
-  </script>
-  <!-- site-fixes-js --><script>
-    (() => {
-      const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
-      const fix = () => {
-        for (const el of document.querySelectorAll('body *')) {
-          if (el.hasAttribute('tabindex') || el.closest('svg')) continue;
-          const cs = getComputedStyle(el);
-          if (!/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) continue;
-          if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) continue;
-          if (el.querySelector(FOCUSABLE)) continue;
-          el.tabIndex = 0;
-          el.setAttribute('data-scroll-focus', '');
-        }
-      };
-      let t = 0;
-      const soon = () => { clearTimeout(t); t = setTimeout(fix, 400); };
-      window.addEventListener('load', () => { fix(); new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); });
-      window.addEventListener('resize', soon);
-    })();
-  </script>
-  
-<!-- three-3d:start v1 -->
-<style>
-  .rec3d { position: relative; margin-top: 14px; border-radius: 14px; overflow: hidden; background: var(--surface-2, #f3f4f6); height: 380px; touch-action: none; cursor: grab; }
-  .rec3d canvas { display: block; width: 100% !important; height: 100% !important; }
-  .rec3d .title { position: absolute; left: 12px; top: 10px; font-size: 13px; font-weight: 600; pointer-events: none; }
-  .rec3d .hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--muted, #6b7280); pointer-events: none; }
-  .rec3d .legend3d { position: absolute; right: 12px; top: 10px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; pointer-events: none; max-width: 60%; justify-content: flex-end; }
-  .rec3d .legend3d i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
-  .rec3d .tip { position: absolute; padding: 4px 8px; border-radius: 6px; background: var(--surface, #fff); border: 1px solid var(--border, #e5e7eb); font-size: 12px; pointer-events: none; white-space: nowrap; transform: translate(-50%, -130%); }
-</style>
-<script type="module">
-  // The matrix-factorisation "taste map" in 3D (three.js): each title's learned
-  // factor vector projected onto its three main directions (PCA), coloured by
-  // genre. The selected user is the star; lines run to their top picks — the
-  // model recommends what sits near the user in this space.
-  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js';
-  const anchor = document.querySelector('section[aria-labelledby="rec-h"]');
-  if (anchor && typeof ensureModels === 'function' && typeof ITEM_IDS !== 'undefined') {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const GENRE = { 'sci-fi': 0x2563eb, thriller: 0xdc2626, drama: 0x7c3aed, documentary: 0x059669, comedy: 0xf59e0b, animation: 0xdb2777 };
-    const box = document.createElement('div'); box.className = 'rec3d'; box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', 'Titles placed in 3D by what the model learned about them, with the selected user and their top picks');
-    box.innerHTML = `<span class="title">Taste map (3D)</span><span class="legend3d">${Object.entries(GENRE).map(([g, c]) => `<span><i style="background:#${c.toString(16).padStart(6, '0')}"></i>${g}</span>`).join('')}</span><span class="hint">Star = selected user · lines = top picks · drag to turn, hover a dot</span>`;
-    anchor.appendChild(box);
-    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.appendChild(tip);
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { box.remove(); }
-    if (renderer) {
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); box.prepend(renderer.domElement);
-      ensureModels();
-      const mf = mfModel;
-      // PCA to 3D via power iteration on the covariance of item factors
-      const vecs = ITEM_IDS.map((i) => mf.inf[i]); const d = vecs[0].length;
-      const mean = Array.from({ length: d }, (_, f) => vecs.reduce((s, v) => s + v[f], 0) / vecs.length);
-      const cen = vecs.map((v) => v.map((x, f) => x - mean[f]));
-      const cov = Array.from({ length: d }, (_, a) => Array.from({ length: d }, (_, b) => cen.reduce((s, v) => s + v[a] * v[b], 0) / cen.length));
-      const comps = [];
-      for (let k = 0; k < 3; k++) {
-        let v = Array.from({ length: d }, (_, i) => Math.sin(i + k + 1));
-        for (let it = 0; it < 80; it++) {
-          let w = cov.map((row) => row.reduce((s, x, j) => s + x * v[j], 0));
-          for (const c of comps) { const dot = w.reduce((s, x, j) => s + x * c[j], 0); w = w.map((x, j) => x - dot * c[j]); }
-          const n = Math.hypot(...w) || 1; v = w.map((x) => x / n);
-        }
-        comps.push(v);
-      }
-      const proj = (v) => comps.map((c) => c.reduce((s, x, j) => s + (v[j] - mean[j]) * x, 0));
-      const pts = vecs.map(proj);
-      const scale = 2.2 / Math.max(...pts.flat().map(Math.abs));
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, 2, 0.1, 100);
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x445066, 1.2));
-      const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 5, 6); scene.add(key);
-      const root = new THREE.Group(); scene.add(root);
-      root.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.8, 4.8, 4.8)), new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.25 })));
-      const itemMeshes = ITEM_IDS.map((id, n) => {
-        const m = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshStandardMaterial({ color: GENRE[ITEMS[id].g] ?? 0x64748b, roughness: 0.4 }));
-        m.position.set(...pts[n].map((x) => x * scale)); m.userData = { id }; root.add(m); return m;
-      });
-      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x7a4a00, emissiveIntensity: 0.4 }));
-      root.add(star);
-      let links = null;
-      function placeUser() {
-        const u = document.getElementById('user')?.value; if (!u || !mf.uf[u]) return;
-        const p = proj(mf.uf[u]).map((x) => Math.max(-2.4, Math.min(2.4, x * scale)));
-        star.position.set(...p);
-        if (links) { root.remove(links); links.geometry.dispose(); }
-        const top = mfRecommend(mf, u, 5).map((r) => (Array.isArray(r) ? r[0] : r.item ?? r.id ?? r));
-        const seg = [];
-        for (const id of top) { const m = itemMeshes.find((x) => x.userData.id === String(id)); if (m) seg.push(star.position.clone(), m.position.clone()); }
-        links = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.8 }));
-        root.add(links);
-        itemMeshes.forEach((m) => m.scale.setScalar(top.map(String).includes(m.userData.id) ? 1.6 : 1));
-      }
-      placeUser();
-      document.getElementById('user')?.addEventListener('change', placeUser);
-      const orbit = { yaw: 0.6, pitch: 0.3, drag: false, x: 0, y: 0, auto: !reduce };
-      const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
-      box.addEventListener('pointerdown', (e) => { orbit.drag = true; orbit.auto = false; orbit.x = e.clientX; orbit.y = e.clientY; box.setPointerCapture(e.pointerId); });
-      box.addEventListener('pointerup', () => { orbit.drag = false; });
-      box.addEventListener('pointerleave', () => { tip.hidden = true; });
-      box.addEventListener('pointermove', (e) => {
-        const r = box.getBoundingClientRect();
-        if (orbit.drag) { orbit.yaw += (e.clientX - orbit.x) * 0.01; orbit.pitch = Math.max(-1.2, Math.min(1.2, orbit.pitch + (e.clientY - orbit.y) * 0.01)); orbit.x = e.clientX; orbit.y = e.clientY; return; }
-        mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-        ray.setFromCamera(mouse, camera);
-        const hit = ray.intersectObjects(itemMeshes)[0];
-        if (hit) { const it = ITEMS[hit.object.userData.id]; tip.textContent = `${it.t} · ${it.g}`; tip.style.left = `${e.clientX - r.left}px`; tip.style.top = `${e.clientY - r.top}px`; tip.hidden = false; } else tip.hidden = true;
-      });
-      const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); } };
-      new ResizeObserver(fit).observe(box); fit();
-      camera.position.set(0, 0, 8.5);
-      let raf = 0, visible = true;
-      function tick() {
-        raf = 0; if (!visible || document.hidden) return; raf = requestAnimationFrame(tick);
-        if (orbit.auto) orbit.yaw += 0.003;
-        root.rotation.set(orbit.pitch, orbit.yaw, 0);
-        star.rotation.y += reduce ? 0 : 0.02;
-        renderer.render(scene, camera);
-      }
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(box);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(tick); });
-      raf = requestAnimationFrame(tick);
-    }
-  }
-</script>
-<!-- three-3d:end -->
+<script type="module" src="app.js"></script>
 <!-- fx:v2 --><script type="module" src="fx.js"></script><!-- /fx:v2 -->
 </body>
 </html>

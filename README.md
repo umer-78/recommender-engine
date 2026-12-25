@@ -6,6 +6,17 @@
 
 **Live demo:** https://umer-78.github.io/recommender-engine/
 
+In the demo you can:
+
+- give a few films some stars, join the log as person 501, and get ten more with the reason for each
+- hide the last three films anyone watched and see which of the five models finds them
+- see which films no model will ever show, and how a careless test makes every model look better
+- turn the shrinkage up and down and watch small crowds sink
+- watch the ranking model learn a map of taste in 3D, where genres appear that it was never told
+- run all of it on your own log of customers and products
+
+Your own log stays in the browser.
+
 A recommender engine in Python with no dependencies: popularity and random
 baselines, item-item collaborative filtering, matrix factorisation, and BPR —
 scored on a temporal split, on ranking metrics, with the baselines left in.
@@ -27,6 +38,7 @@ shuffle.** That is not a bug in the implementation — it is what happens when y
 train a model to predict ratings and then use it to order things.
 
 - **32 tests**, Python 3.11–3.14, no runtime dependencies
+- **17 more** cover the demo: the page's parts, and its JavaScript against this package: the same pages, scores and factors for all five models
 - 17,228 interactions, 500 users, 300 items, generated from a fixed seed
 
 ## Quick start
@@ -36,6 +48,7 @@ git clone https://github.com/umer-78/recommender-engine.git
 cd recommender-engine
 pip install -e ".[dev]"
 pytest -q                       # 32 tests
+node --test tests/web/*.test.mjs   # 17 tests of the demo, needs Node 22+
 
 recs describe
 recs evaluate -k 10
@@ -68,7 +81,9 @@ cannot quietly stop being true.
 train on what someone did in December and be tested on what they did in March.
 That is information no deployed recommender has. Scores from a random split are
 routinely double what the same model achieves in production, and this is the most
-common reason a recommender looks good in a notebook and lands flat. A test walks
+common reason a recommender looks good in a notebook and lands flat. On this log,
+hiding random films instead of the last ones lifts item-KNN's NDCG@10 from 0.21 to
+0.34 without improving anything. A test walks
 the folds and asserts no training interaction is later than a held-out one.
 
 **Seen items are excluded from every page.** The best predictor of what someone
@@ -96,6 +111,9 @@ Item-KNN's shrinkage matters more than it looks: three co-occurrences can produc
 a cosine of 1.0, and without the `count / (count + shrinkage)` factor those
 accidents dominate the neighbourhood of every obscure item. A test compares a
 shrunk model against an unshrunk one and requires the top similarity to fall.
+
+That caution isn't free. On this log NDCG@10 is 0.217 without it and 0.206 with it,
+so measure it on your own data rather than trusting the default.
 
 ## A page of recommendations
 
@@ -171,7 +189,9 @@ src/recs/evaluate.py    the leaderboard
 src/recs/cli.py         the `recs` command
 data/                   300 items, 17k interactions, from a fixed seed
 tools/make_data.py      the generator; CI fails if the output drifts
-tests/                  32 tests
+tools/export_demo.py    copies the log into the demo and records the pages it must match
+docs/recs.js            the same five models for the browser
+tests/                  32 tests, plus 17 for the demo in tests/web
 ```
 
 ## Not included
